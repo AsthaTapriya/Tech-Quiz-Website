@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>My profile | Tech Quiz</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<nav id="side"></nav>
+		<main class="page">
+			<p class="eyebrow">YOUR ACCOUNT</p>
+			<h1>My profile</h1>
+			<p class="lead">Your local Tech Quiz profile and activity summary.</p>
+			<section class="card profile-card">
+				<div class="avatar" id="avatar">T</div>
+				<div>
+					<h2 id="profileName">Your name</h2>
+					<p id="profileEmail" class="muted"></p>
+					<p class="muted">Member since <span id="joined"></span></p>
+				</div>
+			</section>
+			<div class="grid metrics-grid profile-metrics">
+				<article class="card metric"><span>Quizzes completed</span><strong id="profileQuizzes">0</strong></article>
+				<article class="card metric"><span>Average score</span><strong id="profileAverage">—</strong></article>
+				<article class="card metric"><span>Saved questions</span><strong id="profileBookmarks">0</strong></article>
+			</div><button class="btn danger-btn" id="logoutProfile">Log out</button>
+		</main>
+		<script src="account.js"></script>
+		<script src="nav.js"></script>
+		<script src="profile.js"></script>
+		<script>
+			document.getElementById('logoutProfile').onclick = () => Account.logout();
+		</script>
+	</body>
+</html>

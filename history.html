@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Quiz history | Tech Quiz</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<nav id="side"></nav>
+		<main class="page">
+			<p class="eyebrow">YOUR ACTIVITY</p>
+			<h1>Quiz history</h1>
+			<p class="lead">Review your previous attempts or export your results.</p>
+			<div class="toolbar"><input id="historySearch" type="search" placeholder="Search subject or level"><button class="btn" id="exportCsv">Export CSV</button></div>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th>Date</th>
+							<th>Subject</th>
+							<th>Quiz</th>
+							<th>Score</th>
+							<th>Accuracy</th>
+							<th>Time used</th>
+						</tr>
+					</thead>
+					<tbody id="historyRows"></tbody>
+				</table>
+			</div>
+			<p id="historyEmpty" class="empty-note" hidden>No attempts yet. Take your first quiz!</p>
+		</main>
+		<script src="account.js"></script>
+		<script src="nav.js"></script>
+		<script>
+			const u = Account.requireUser();
+			if (u) {
+				const names = {
+					ds: 'Data Structures',
+					os: 'Operating System',
+					dbms: 'DBMS'
+				};
+				const data = Account.history().slice().reverse();
+				const body = document.getElementById('historyRows');
+
+				function render(q) {
+					const rows = data.filter(a => (names[a.s] + ' ' + a.l).toLowerCase().includes(q.toLowerCase()));
+					body.innerHTML = rows.map(a => `<tr><td>${new Date(a.d).toLocaleString()}</td><td>${names[a.s]||a.s}</td><td>${a.l}</td><td>${a.ok}/${a.N}</td><td>${Math.round(a.ok/a.N*100)}%</td><td>${a.used?Math.floor(a.used/60)+'m '+a.used%60+'s':'—'}</td></tr>`).join('');
+					document.getElementById('historyEmpty').hidden = rows.length > 0;
+				}
+				render('');
+				document.getElementById('historySearch').addEventListener('input', e => render(e.target.value));
+				document.getElementById('exportCsv').onclick = () => {
+					const rows = [
+						['Date', 'Subject', 'Level', 'Correct', 'Total', 'Percentage', 'Time used (seconds)'], ...data.map(a => [new Date(a.d).toISOString(), names[a.s] || a.s, a.l, a.ok, a.N, Math.round(a.ok / a.N * 100), a.used || ''])
+					];
+					const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+					const url = URL.createObjectURL(new Blob([csv], {
+						type: 'text/csv'
+					}));
+					const a = document.createElement('a');
+					a.href = url;
+					a.download = 'tech-quiz-history.csv';
+					a.click();
+					URL.revokeObjectURL(url);
+				};
+			}
+		</script>
+	</body>
+</html>

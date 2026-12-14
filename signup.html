@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Sign up | Tech Quiz</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body class="auth-page" data-mode="signup">
+		<main class="auth-card"><a class="brand" href="index.html"><img src="quiz_logo.png" alt="Tech Quiz Logo" class="brand-logo">Tech Quiz</a>
+			<p class="eyebrow">GET STARTED</p>
+			<h1>Create your account</h1>
+			<p class="lead">Your own space to practise, improve and track results.</p>
+			<form id="authForm"><label>Full name<input id="name" type="text" required maxlength="40" autocomplete="name" placeholder="Your name"></label><label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+				<p id="authError" class="form-error" role="alert"></p><button class="btn full" type="submit">Create account</button>
+			</form>
+			<p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+			<p class="fine-print">Demo account stored in this browser only. Not suitable for real sensitive accounts.</p>
+		</main>
+		<script src="account.js"></script>
+		<script src="auth.js"></script>
+	</body>
+</html>

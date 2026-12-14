@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Choose a topic | Tech Quiz</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<nav id="side"></nav>
+		<main class="page">
+			<p class="eyebrow">PRACTICE BY TOPIC</p>
+			<h1 id="heading">Choose a topic</h1>
+			<p class="lead">Each topic has its own mixed-difficulty question bank. Every attempt presents the full bank in a newly shuffled order.</p>
+			<section class="card final-quiz-card">
+				<div>
+					<span class="tag hard">SUBJECT CHALLENGE</span>
+					<h2>Subject Final Quiz</h2>
+					<p>Up to 25 questions selected across the subject's topics, with a balanced Easy, Medium and Hard mix.</p>
+				</div>
+				<a class="btn" id="finalLink" href="#">Start final quiz</a>
+			</section>
+			<h2 class="topic-heading">Choose a topic</h2>
+			<div class="grid" id="topicGrid"></div>
+		</main>
+		<script src="account.js"></script>
+		<script src="question-bank.js"></script>
+		<script src="nav.js"></script>
+		<script>
+			const params = new URLSearchParams(location.search);
+			const subjectId = params.get("s");
+			const subject = getSubjectBank(subjectId);
+			if (!subject) {
+				location.replace("index.html");
+			} else {
+				document.title = subject.name + " | Tech Quiz";
+				document.getElementById("heading").textContent = subject.name + " — Topics";
+				document.getElementById("finalLink").href = "quiz.html?s=" + subjectId + "&mode=final";
+				document.getElementById("topicGrid").innerHTML = subject.topics.map(topic =>
+					'<a class="card topic-card" href="quiz.html?s=' + subjectId + '&topic=' + topic.id + '">' +
+					'<span class="tag medium">MIXED DIFFICULTY</span><h3>' + topic.name + '</h3>' +
+					'<p>' + topic.questions.length + ' questions · ' + topic.questions.length + ' minutes</p></a>'
+				).join("");
+			}
+		</script>
+	</body>
+</html>
