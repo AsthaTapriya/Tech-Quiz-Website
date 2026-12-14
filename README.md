@@ -66,3 +66,6 @@ This is a front-end-only learning project. All data is stored in the browser, so
 
 - Backend with a database and server-side authentication
 - Global leaderboard
+
+## Checkout the website
+TECH QUIZ WEBSITE : https://asthatapriya.github.io/Tech-Quiz-Website/
